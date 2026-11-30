@@ -1,43 +1,50 @@
-name: Test build
-# builds only for a single abi and does not produce an APK
+name: Kinetic Keyboard unit tests
 
 on:
-# disabled on push: when I push to non-main, I do a PR anyway
-#  push:
-    # don't run on main. I noticed I often don't push commits to avoid unnecessary workflow runs
-#    branches-ignore: [ main ]
-#    paths:
-#      - 'app/**'
+  push:
+    branches:
+      - "kinetic/**"
   pull_request:
+    branches:
+      - main
     paths:
-      - 'app/src/main/java**'
+      - "app/**"
+      - "build.gradle.kts"
+      - "settings.gradle"
+      - "gradle/**"
+      - ".github/workflows/**"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  build:
-
+  unit-tests:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out source
+        uses: actions/checkout@v4
 
-      - name: Set up JDK
+      - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
-          distribution: 'temurin'
+          java-version: "17"
+          distribution: temurin
 
-      - uses: gradle/actions/setup-gradle@v3
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
 
-      - name: Grant execute permission for gradlew
+      - name: Grant execute permission for Gradle wrapper
         run: chmod +x gradlew
 
-      - name: Build with Gradle
-        run: ./gradlew testRunTestsUnitTest
+      - name: Run unit tests
+        run: ./gradlew --no-daemon testRunTestsUnitTest
 
-      - name: Archive reports for failed job
+      - name: Upload test reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: reports
-          path: '*/build/reports'
-        if: ${{ failure() }}
+          name: kinetic-keyboard-test-reports
+          path: "**/build/reports/tests"
+          if-no-files-found: ignore
+          retention-days: 7
