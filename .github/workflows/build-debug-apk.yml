@@ -1,39 +1,58 @@
-name: Build debug APK
+name: Kinetic Keyboard debug APK
 
 on:
+  push:
+    branches:
+      - "kinetic/**"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - "build.gradle.kts"
+      - "settings.gradle"
+      - "gradle/**"
+      - ".github/workflows/**"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out source
+        uses: actions/checkout@v4
 
-      - name: Set up JDK
+      - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
-          distribution: 'temurin'
+          java-version: "17"
+          distribution: temurin
 
-      - uses: gradle/actions/setup-gradle@v3
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
 
-      - name: Grant execute permission for gradlew
+      - name: Grant execute permission for Gradle wrapper
         run: chmod +x gradlew
 
-      - name: Build with Gradle
-        run: ./gradlew assembleDebug
+      - name: Assemble debug APK
+        run: ./gradlew --no-daemon assembleDebug
 
-      - name: Upload APK
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: HeliBoard-debug
+          name: kinetic-keyboard-debug
           path: app/build/outputs/apk/debug/*-debug*.apk
+          if-no-files-found: error
+          retention-days: 14
 
-      - name: Archive reports for failed job
+      - name: Upload build reports on failure
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: reports
-          path: '*/build/reports'
-        if: ${{ failure() }}
+          name: kinetic-keyboard-build-reports
+          path: "**/build/reports"
+          if-no-files-found: ignore
+          retention-days: 7

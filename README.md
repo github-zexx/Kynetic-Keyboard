@@ -1,10 +1,9 @@
-# HeliBoard
-HeliBoard is a privacy-conscious and customizable open-source keyboard, based on AOSP / OpenBoard.
-Does not use internet permission, and thus is 100% offline.
+# Kinetic Keyboard
+Kinetic Keyboard is a privacy-conscious, customizable Android keyboard built on the open-source HeliBoard codebase (itself based on AOSP / OpenBoard). The project retains upstream license notices and attribution.
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/helium314.keyboard/)
-[<img src="https://user-images.githubusercontent.com/663460/26973090-f8fdc986-4d14-11e7-995a-e7c5e79ed925.png" alt="Get APK from GitHub" height="80">](https://github.com/HeliBorg/HeliBoard/releases/latest)
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="80">](https://apt.izzysoft.de/fdroid/index/apk/helium314.keyboard)
+The application is designed to work offline. No cloud account or paid service is required. Development builds are produced through GitHub Actions; this fork is not yet a published end-user release.
+
+**Upstream project:** [HeliBoard](https://github.com/HeliBorg/HeliBoard) · **License:** GPL-3.0 (with upstream third-party license notices retained).
 
 ## Table of Contents
 
