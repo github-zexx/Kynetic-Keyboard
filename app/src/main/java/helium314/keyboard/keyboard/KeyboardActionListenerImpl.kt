@@ -465,6 +465,10 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
 
     // looks like this is not called if there are no popups
     private fun metaOnLongPressKey(primaryCode: Int) {
+        // Shift is also a hold modifier: users must be able to keep it depressed
+        // while pressing another key (for example Shift + Backspace for forward delete).
+        // Do not consume its meta state merely because the long-press timeout elapsed.
+        if (primaryCode == KeyCode.SHIFT) return
         if (metaPressStates[primaryCode] != MetaPressState.PRESSED) return
         // we long-pressed a meta key that has popups -> disable so the meta state is not used for the popup
         metaPressStates[primaryCode] = MetaPressState.UNSET

@@ -98,7 +98,9 @@ class InputTest {
             y.toFloat(),
             0
         )
-        keyboardSwitcher.mainKeyboardView.onTouchEvent(me)
+        val mainKeyboardView = keyboardSwitcher.mainKeyboardView
+            ?: error("Main keyboard view is not initialized")
+        mainKeyboardView.onTouchEvent(me)
     }
 
     @BeforeTest
